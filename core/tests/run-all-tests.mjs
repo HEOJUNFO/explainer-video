@@ -228,6 +228,10 @@ async function testAudioPipeline() {
       { stdio: "pipe" }
     );
     assert.ok(fs.statSync(mixWav).size > 100000);
+    if (process.platform === "darwin") {
+      const voiceSamples = fs.readFileSync(voWav).subarray(4096);
+      assert.ok(voiceSamples.some((byte) => byte !== 0), "Offline TTS on macOS must speak through `say`, not write silence");
+    }
     pass("Procedural SFX, offline TTS + SRT generation, and -14 LUFS sidechain mixer passed");
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
