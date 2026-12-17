@@ -214,7 +214,7 @@ async function testAudioPipeline() {
     assert.ok(fs.statSync(sfxWav).size > 4000);
 
     const voWav = path.join(tmp, "vo.wav");
-    const srtPath = path.join(tmp, "vo.srt");
+    const srtPath = path.join(tmp, "new-folder", "vo.srt");
     execFileSync(
       pyBin,
       [
